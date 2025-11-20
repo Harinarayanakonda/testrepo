@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeStep - Empowering Women, Securing Futures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Sacramento&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .caption {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.5rem;
+            line-height: 1.75rem;
+            color: palevioletred;
+            animation: fadeIn 2s ease-out;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-family: 'Sacramento', cursive;
+            font-size: 3rem;
+            color: #f8b4b8;
+            margin-top: -20px;
+        }
+
+        .navbar {
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            background-color: rgba(0, 0, 0, 0.0);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #fbcfe8;
+        }
+
+        .navbar .login-link {
+            color: #f8b4b8;
+            margin-left: auto;
+        }
+
+        .register-btn {
+            padding: 12px 30px;
+            background-color: palevioletred;
+            color: white;
+            font-size: 1.2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-left: 550px;
+        }
+
+        .register-btn:hover {
+            background-color: #f8b4ec;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 2s ease-out;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen bg-cover bg-center" style="background-image: url('/images/Backgroundindexpage.png');">
+
+    <!-- Navbar Container -->
+    <div class="navbar fade-in">
+        <div>
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/features">Features</a>
+            <a href="/laws">Laws & Policies</a>
+            <a href="/contact">Contact Us</a>
+        </div>
+        <a href="/login" class="login-link">Login</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="flex h-full w-full items-center justify-between px-12 bg-black/60 fade-in">
+        <!-- Left Content -->
+        <div class="text-white max-w-lg space-y-8 flex items-center">
+            <div>
+                <h1 class="title text-center">SafeStep</h1>
+                <p class="caption text-center text-white">
+                    Empowering Women, Securing Futures.
+                    <br> Your safety is our priority.
+                </p>
+            </div>
+        </div>
+
+        <!-- Register Button next to the title -->
+        <div class="flex justify-center w-full items-center">
+            <button onclick="window.location.href='/register'" class="register-btn">
+                Register ->
+            </button>
+        </div>
+    </div>
+
+    <!-- Optional: This button can be hidden by default and displayed when the prompt is ready -->
+    <button id="installBtn" style="display:none;">Add to Home Screen</button>
+
+    <!-- Custom script for "Add to Home Screen" -->
+    <script>
+        let deferredPrompt;
+
+        // Register the service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+            .then((reg) => {
+                console.log('Service Worker registered successfully');
+            })
+            .catch((err) => {
+                console.error('Service Worker registration failed', err);
+            });
+        }
+
+        // Listen for the 'beforeinstallprompt' event to prompt users to add to home screen
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+
+            const installBtn = document.getElementById('installBtn');
+            installBtn.style.display = 'block';
+
+            installBtn.addEventListener('click', () => {
+                installBtn.style.display = 'none';
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the A2HS prompt');
+                    } else {
+                        console.log('User dismissed the A2HS prompt');
+                    }
+                    deferredPrompt = null;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

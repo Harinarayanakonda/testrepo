@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Medical Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom Background */
+        .bg-cover-custom {
+            background-image: url('/images/MedicalGuideBackground.jfif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: brightness(0.8);
+        }
+
+        /* Card Style */
+        .guide-card {
+            background: white;
+            width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            margin: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            animation: pulse 1s infinite;
+        }
+
+        .guide-card img, .guide-card i {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 10px;
+            font-size: 4rem;
+        }
+
+        .guide-card p {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .animated-title {
+            color: white;
+            transition: color 0.5s ease;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .animated-title:hover {
+            color: #ff69b4;
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .nav-links a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: white;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff69b4;
+        }
+    </style>
+</head>
+<body class="bg-cover-custom h-screen flex flex-col items-center justify-center">
+    <!-- Navigation Links -->
+    <div class="nav-links">
+        <a href="/home">Go Back</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex flex-col items-center">
+        <h1 class="text-6xl font-extrabold animated-title mb-4" style="font-family: 'Roboto', sans-serif;">
+            Emergency Medical Guide
+        </h1>
+        <p class="text-xl text-pink-300 italic mb-12">
+            Quick access to essential medical information.
+        </p>
+        <div class="flex flex-wrap justify-center">
+            <!-- Example Guide Card -->
+            <div class="guide-card">
+                <i class="fas fa-first-aid"></i>
+                <p>First Aid</p>
+            </div>
+            <div class="guide-card">
+                <i class="fas fa-heartbeat"></i> <!-- Changed CPR icon -->
+                <p>CPR</p>
+            </div>
+            <div class="guide-card">
+                <img src="https://img.icons8.com/ios-filled/100/000000/ambulance.png" alt="Emergency Contacts">
+                <p>Emergency Contacts</p>
+            </div>
+            <div class="guide-card">
+                <img src="https://img.icons8.com/ios-filled/100/000000/hospital-room.png" alt="Hospital Locations">
+                <p>Hospital Locations</p>
+            </div>
+            <div class="guide-card">
+                <img src="https://img.icons8.com/ios-filled/100/000000/stethoscope.png" alt="Online Doctor">
+                <p>Online Doctor</p>
+            </div>
+            <div class="guide-card">
+                <img src="https://img.icons8.com/ios-filled/100/000000/virus.png" alt="Infection Control">
+                <p>Infection Control</p>
+            </div>
+            <!-- Additional Guide Cards -->
+            <div class="guide-card">
+                <i class="fas fa-pills"></i>
+                <p>Medicine Information</p>
+            </div>
+            <div class="guide-card">
+                <img src="https://img.icons8.com/ios-filled/100/000000/medical-history.png" alt="Medical History">
+                <p>Medical History</p>
+            </div>
+            <div class="guide-card">
+                <img src="https://img.icons8.com/ios-filled/100/000000/mental-health.png" alt="Mental Health">
+                <p>Mental Health</p>
+            </div>
+            <div class="guide-card">
+                <img src="https://img.icons8.com/ios-filled/100/000000/health-checkup.png" alt="Health Checkup">
+                <p>Health Checkup</p>
+            </div>
+            <!-- New Guide Cards -->
+            <div class="guide-card">
+                <img src="https://img.icons8.com/ios-filled/100/000000/heart-health.png" alt="Heart Health">
+                <p>Heart Health</p>
+            </div>
+            <div class="guide-card">
+                <i class="fas fa-apple-alt"></i>
+                <p>Nutrition</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

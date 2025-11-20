@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .animated-gradient {
+            background: linear-gradient(270deg, #FF6B6B, #4ECDC4, #45B7D1, #FF6B6B);
+            background-size: 300% 300%;
+            animation: gradientFlow 8s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            font-size: 4.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .tagline {
+            font-family: 'Poppins', sans-serif;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .content-container {
+            min-height: 650px;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(255,107,107,0.1), 
+                rgba(78,205,196,0.1));
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+        .description-text {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+
+        .input-focus:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-100">
+    <div class="min-h-screen flex items-center justify-center p-8">
+        <div class="bg-white rounded-3xl shadow-2xl flex w-full max-w-7xl overflow-hidden content-container">
+            <!-- Left Section -->
+            <div class="w-7/12 quote-box hidden md:block">
+                <div class="content-wrapper h-full flex flex-col justify-center p-16">
+                    <div class="text-center mb-12">
+                        <h1 class="brand-name animated-gradient mb-4">
+                            SAFESTEP
+                        </h1>
+                        <p class="tagline text-2xl text-white/90 mb-8">
+                            Empowering Safety Through Innovation
+                        </p>
+                        <p class="description-text text-white/80 max-w-xl mx-auto">
+                            Advanced administrative tools for enhanced security management and monitoring
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Section - Login Form -->
+            <div class="w-5/12 bg-white p-12 login-box flex items-center">
+                <div class="w-full max-w-md mx-auto">
+                    <h2 class="text-3xl font-bold mb-8 text-gray-800">Welcome Back</h2>
+                    <form th:action="@{/adminlogin}" method="post" class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-semibold mb-2" for="email">
+                                Email Address
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-envelope absolute left-3 top-3.5 text-gray-400"></i>
+                                <input 
+                                    class="input-focus pl-10 w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#FF6B6B]"
+                                    type="email" 
+                                    name="email" 
+                                    id="email" 
+                                    required
+                                    placeholder="Enter your email">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 text-sm font-semibold mb-2" for="password">
+                                Password
+                            </label>
+                            <div class="relative">
+                                <i class="fas fa-lock absolute left-3 top-3.5 text-gray-400"></i>
+                                <input 
+                                    class="input-focus pl-10 w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-[#FF6B6B]"
+                                    type="password" 
+                                    name="password" 
+                                    id="password" 
+                                    required
+                                    placeholder="Enter your password">
+                            </div>
+                        </div>
+
+                        <div th:if="${error}" 
+                            class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" 
+                            role="alert">
+                            <span class="block sm:inline" th:text="${error}"></span>
+                        </div>
+
+                        <button 
+                            class="w-full py-4 px-4 rounded-lg text-white font-semibold text-lg transition-all duration-300 ease-in-out"
+                            style="background: linear-gradient(270deg, #FF6B6B, #4ECDC4); background-size: 200% 100%;"
+                            onmouseover="this.style.backgroundPosition='100% 0'"
+                            onmouseout="this.style.backgroundPosition='0% 0'"
+                            type="submit">
+                            Sign In
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

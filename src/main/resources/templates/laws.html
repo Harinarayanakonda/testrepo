@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laws & Policies - SafeStep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Font Awesome -->
+    <style>
+        /* Soft Gradient Background for hero section */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #E8A0C9, #D1C4E9);
+            background-size: 200% 200%;
+            animation: gradientBG 6s ease infinite;
+        }
+
+        /* Subtle gradient for Laws section */
+        .laws-section {
+            background: linear-gradient(135deg, #F7E0E8, #E2F4F1);
+        }
+
+        /* Hover animation for feature cards */
+        .feature-card:hover {
+            transform: translateY(-10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-900">
+
+    <!-- Navbar -->
+    <nav class="bg-transparent py-4 fixed w-full top-0 left-0 z-10 shadow-md">
+        <div class="container mx-auto flex justify-between items-center px-6">
+            <a href="/" class="text-xl font-semibold text-pink-600">SafeStep</a>
+            <div class="space-x-6">
+                <a href="/" class="text-gray-900 hover:text-pink-600">Home</a>
+                <a href="/features" class="text-gray-900 hover:text-pink-600">Features</a>
+                <a href="/about" class="text-gray-900 hover:text-pink-600">About Us</a>
+                <a href="/laws" class="text-pink-600 font-bold">Laws & Policies</a>
+                <a href="/contact" class="text-gray-900 hover:text-pink-600">Contact</a>
+                <a href="/login" class="text-gray-900 hover:text-pink-600">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center py-36">
+        <h1 class="text-5xl font-extrabold text-white mb-4">Laws & Policies</h1>
+        <p class="text-xl text-white">Empowering Women with Legal Knowledge and Resources</p>
+    </section>
+
+    <!-- Laws & Policies Section -->
+    <section class="laws-section py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-pink-600 mb-10">Key Laws and Policies</h2>
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Law 1 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center hover:shadow-2xl transition duration-300">
+                    <i class="fas fa-gavel text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Anti-Violence Laws</h3>
+                    <p class="text-gray-700">Know your rights and protections under anti-violence laws specific to women’s safety.</p>
+                </div>
+
+                <!-- Law 2 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center hover:shadow-2xl transition duration-300">
+                    <i class="fas fa-balance-scale text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Sexual Harassment Laws</h3>
+                    <p class="text-gray-700">Understand the legal framework around sexual harassment and how to report incidents.</p>
+                </div>
+
+                <!-- Law 3 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center hover:shadow-2xl transition duration-300">
+                    <i class="fas fa-shield-alt text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Protection Orders</h3>
+                    <p class="text-gray-700">Learn about restraining orders and the process of obtaining them for your protection.</p>
+                </div>
+
+                <!-- Law 4 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center hover:shadow-2xl transition duration-300">
+                    <i class="fas fa-file-alt text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Sexual Assault Laws</h3>
+                    <p class="text-gray-700">Familiarize yourself with laws regarding sexual assault and victim rights.</p>
+                </div>
+
+                <!-- Law 5 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center hover:shadow-2xl transition duration-300">
+                    <i class="fas fa-user-secret text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Privacy Laws</h3>
+                    <p class="text-gray-700">Understand your rights to privacy and the laws that protect your personal information.</p>
+                </div>
+
+                <!-- Law 6 -->
+                <div class="bg-white p-6 shadow-lg rounded-lg text-center hover:shadow-2xl transition duration-300">
+                    <i class="fas fa-users text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Human Trafficking Laws</h3>
+                    <p class="text-gray-700">Know the legal protections and actions against human trafficking for women and girls.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Tracking and Alerts Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-pink-600 mb-6">Location Tracking & Alert System</h2>
+            <p class="text-lg text-gray-700 mb-6">
+                When you register with SafeStep, we prioritize your safety by offering real-time location tracking. If you are within a 100-meter radius of a registered user in distress, you will receive an alert and be able to send emergency messages. This feature ensures that help is never far away and that your community is always connected.
+            </p>
+            <div class="bg-pink-100 p-4 rounded-lg text-gray-700 mb-6">
+                <strong>Important Notice:</strong> By using SafeStep, you agree to share your location data with other registered users for emergency purposes only. We value your privacy and ensure that this data is only used for safety-related notifications.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2024 SafeStep. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

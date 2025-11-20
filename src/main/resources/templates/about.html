@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SafeStep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* New soft gradient background for hero section */
+        .hero-section {
+            background: linear-gradient(135deg, #A6C8FF, #C9F7F5);
+            background-size: 200% 200%;
+            animation: gradientBG 6s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-900">
+
+    <!-- Navbar -->
+    <nav class="bg-transparent py-4 fixed w-full top-0 left-0 z-10 shadow-md">
+        <div class="container mx-auto flex justify-between items-center px-6">
+            <a href="/" class="text-xl font-semibold text-pink-600">SafeStep</a>
+            <div class="space-x-6">
+                <a href="/" class="text-gray-900 hover:text-pink-600">Home</a>
+                <a href="/features" class="text-gray-900 hover:text-pink-600">Features</a>
+                <a href="/laws" class="text-gray-900 hover:text-pink-600">Laws & Policies</a>
+                <a href="/about" class="text-pink-600 font-bold">About Us</a> <!-- Highlighted About Us Link -->
+                <a href="/contact" class="text-gray-900 hover:text-pink-600">Contact</a>
+                <a href="/login" class="text-gray-900 hover:text-pink-600">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center py-36 bg-black/50">
+        <h1 class="text-5xl font-extrabold text-white mb-4">About SafeStep</h1>
+        <p class="text-xl text-white">Empowering Women, Securing Futures</p>
+    </section>
+
+    <!-- Who We Are Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-pink-600 mb-6">Who We Are</h2>
+            <p class="text-lg text-gray-700 max-w-4xl mx-auto">
+                SafeStep is a non-profit web project developed by under-graduate engineers dedicated to providing a safe and supportive environment for women. We offer resources, information, and practical tools to help women protect themselves and thrive in today’s world. Our mission is to empower women by offering a platform that provides them with the resources they need for safety, security, and independence.
+            </p>
+        </div>
+    </section>
+
+    <!-- Our Mission Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-pink-600 mb-6">Our Mission</h2>
+            <p class="text-lg text-gray-700 max-w-4xl mx-auto">
+                Our mission is to raise awareness and empower women by providing a range of services, from legal support to emergency response services. We aim to provide a safe space for women to share their stories, access resources, and connect with a supportive community. Our team of experts is committed to making a difference in the lives of women globally.
+            </p>
+        </div>
+    </section>
+
+    <!-- Our Vision Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-pink-600 mb-6">Our Vision</h2>
+            <p class="text-lg text-gray-700 max-w-4xl mx-auto">
+                Our vision is a world where every woman has the knowledge, tools, and resources to protect herself and live free from violence. We believe in fostering an empowered community of women who can face challenges with confidence and support each other to achieve a life of dignity and respect.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2024 SafeStep. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

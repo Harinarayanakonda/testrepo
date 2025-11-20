@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - SafeStep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Font Awesome -->
+    <style>
+        /* Background animation for hero section */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero-section {
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb);
+            background-size: 200% 200%;
+            animation: gradientBG 6s ease infinite;
+        }
+
+        /* Hover animation for feature cards */
+        .feature-card:hover {
+            transform: translateY(-10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-900">
+
+    <!-- Navbar -->
+    <nav class="bg-transparent py-4 fixed w-full top-0 left-0 z-10 shadow-md">
+        <div class="container mx-auto flex justify-between items-center px-6">
+            <a href="/" class="text-xl font-semibold text-pink-600">SafeStep</a>
+            <div class="space-x-6">
+                <a href="/" class="text-gray-900 hover:text-pink-600">Home</a>
+                <a href="/features" class="text-pink-600 font-bold">Features</a>
+				<a href="/about" class="text-gray-900 hover:text-pink-600">About Us</a>
+                <a href="/laws" class="text-gray-900 hover:text-pink-600">Laws & Policies</a>
+                <a href="/contact" class="text-gray-900 hover:text-pink-600">Contact</a>
+                <a href="/login" class="text-gray-900 hover:text-pink-600">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center py-36">
+        <h1 class="text-5xl font-extrabold text-white mb-4">Features of SafeStep</h1>
+        <p class="text-xl text-white">Empowering Women with Safety at Their Fingertips</p>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-pink-600 mb-10">Key Features</h2>
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Call Police -->
+                <div class="feature-card bg-white p-6 shadow-lg rounded-lg text-center">
+                    <i class="fas fa-phone-alt text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Call Police</h3>
+                    <p class="text-gray-700">Quickly call the police with one tap in emergencies.</p>
+                </div>
+
+                <!-- Message Police -->
+                <div class="feature-card bg-white p-6 shadow-lg rounded-lg text-center">
+                    <i class="fas fa-envelope text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Message Police</h3>
+                    <p class="text-gray-700">Send a pre-written emergency message to local authorities.</p>
+                </div>
+
+                <!-- Call Friends/Family -->
+                <div class="feature-card bg-white p-6 shadow-lg rounded-lg text-center">
+                    <i class="fas fa-users text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Call Friends/Family</h3>
+                    <p class="text-gray-700">Reach out to trusted contacts instantly during emergencies.</p>
+                </div>
+
+                <!-- Message Friends/Family -->
+                <div class="feature-card bg-white p-6 shadow-lg rounded-lg text-center">
+                    <i class="fas fa-comments text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Message Friends/Family</h3>
+                    <p class="text-gray-700">Send SOS alerts and location details to your trusted circle.</p>
+                </div>
+
+                <!-- Laws & Policies -->
+                <div class="feature-card bg-white p-6 shadow-lg rounded-lg text-center">
+                    <i class="fas fa-balance-scale text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Laws & Policies</h3>
+                    <p class="text-gray-700">Access legal resources and learn about women's safety laws.</p>
+                </div>
+
+                <!-- Emergency Medical Guide -->
+                <div class="feature-card bg-white p-6 shadow-lg rounded-lg text-center">
+                    <i class="fas fa-first-aid text-pink-600 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold text-pink-600 mb-2">Emergency Medical Guide</h3>
+                    <p class="text-gray-700">Follow quick medical guides during emergencies to stay safe.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2024 SafeStep. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

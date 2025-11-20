@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS Tracking Map</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #e0f7fa;
+            font-family: Arial, sans-serif;
+        }
+        #map-container {
+            width: 80%;
+            height: 70%;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        .alert-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ff5252;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .alert-btn:hover {
+            background-color: #ff1744;
+            transform: scale(1.05);
+        }
+        .user-counts {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #333;
+        }
+        .user-counts span {
+            font-weight: bold;
+            color: #00796b;
+        }
+    </style>
+</head>
+<body>
+    <div id="map-container">
+        <div id="map"></div>
+    </div>
+    <button id="alertButton" class="alert-btn">Send Alert</button>
+    <div class="user-counts">
+        <p>Total Users Registered Except You: <span id="totalUsersCount">0</span></p>
+        <p>Nearby Users (within 100m): <span id="nearbyUsersCount">0</span></p>
+    </div>
+
+    <script>
+        let map, marker, radiusCircle, userDetails;
+        let nearbyUsers = [];
+        let allUsers = [];
+        let markers = []; // Array to store all markers
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeMap();
+            fetchUserDetails();
+            trackUserLocation();
+            fetchAllUserLocations();
+            setInterval(fetchAllUserLocations, 10000); // Refresh every 10 seconds
+        });
+
+        function initializeMap() {
+            map = L.map('map').setView([15.5090944, 80.0555008], 13);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: 'OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+
+            const currentUserIcon = L.icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+
+            marker = L.marker([15.5090944, 80.0555008], { 
+                icon: currentUserIcon,
+                animate: true 
+            }).addTo(map);
+
+            radiusCircle = L.circle([15.5090944, 80.0555008], {
+                color: 'blue',
+                fillColor: '#30f',
+                fillOpacity: 0.2,
+                radius: 100
+            }).addTo(map);
+        }
+
+        function fetchUserDetails() {
+            fetch('/nearby-users-map/user-details')
+                .then(response => response.json())
+                .then(data => {
+                    userDetails = data;
+                })
+                .catch(error => console.error('Error fetching user details:', error));
+        }
+
+        function trackUserLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.watchPosition(
+                    (position) => {
+                        const { latitude, longitude, accuracy } = position.coords;
+                        updateUserLocation(latitude, longitude);
+                        sendDetailsToBackend(userDetails.name, userDetails.mobileNo, latitude, longitude, accuracy);
+                        userDetails.latitude = latitude;
+                        userDetails.longitude = longitude;
+                        updateNearbyUsers();
+                    },
+                    (error) => {
+                        console.error('Error getting location:', error);
+                        alert('Unable to retrieve your location. Please enable location services.');
+                    },
+                    { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
+                );
+            } else {
+                // Fallback to IP-based location if geolocation is not supported
+                fetch('https://ipapi.co/json/')
+                    .then(response => response.json())
+                    .then(data => {
+                        const { latitude, longitude } = data;
+                        updateUserLocation(latitude, longitude);
+                        sendDetailsToBackend(userDetails.name, userDetails.mobileNo, latitude, longitude, 100);
+                        userDetails.latitude = latitude;
+                        userDetails.longitude = longitude;
+                        updateNearbyUsers();
+                    })
+                    .catch(error => console.error('Error fetching IP-based location:', error));
+            }
+        }
+
+        function updateUserLocation(lat, lon) {
+            marker.setLatLng([lat, lon]);
+            radiusCircle.setLatLng([lat, lon]);
+            map.setView([lat, lon], 13);
+        }
+
+        function fetchAllUserLocations() {
+            fetch('/nearby-users-map/all-locations')
+                .then(response => response.json())
+                .then(data => {
+                    allUsers = data;
+                    displayAllUsers();
+                    updateNearbyUsers();
+                })
+                .catch(error => console.error('Error fetching user locations:', error));
+        }
+
+        function displayAllUsers() {
+            markers.forEach(marker => map.removeLayer(marker));
+            markers = [];
+
+            const currentUserIcon = L.icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+
+            const otherUserIcon = L.icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+
+            const userLocationCounts = {}; // Store counts of users at the same coordinates
+
+            allUsers.forEach(user => {
+                if (user.latitude && user.longitude) {
+                    const key = `${user.latitude},${user.longitude}`;
+                    userLocationCounts[key] = (userLocationCounts[key] || 0) + 1;
+                    const distance = calculateDistance(user.latitude, user.longitude);
+                    const isCurrentUser = user.mobileNo === userDetails.mobileNo;
+                    const isNearby = distance <= 100;
+
+                    let markerOffset = [0, 0];
+                    if (userLocationCounts[key] > 1) {
+                        // Offset the marker vertically to avoid overlap
+                        markerOffset = [0, (userLocationCounts[key] - 1) * 20]; // Adjust the multiplier for spacing
+                    }
+
+                    const newMarker = L.marker([user.latitude, user.longitude], {
+                        icon: isCurrentUser ? currentUserIcon : otherUserIcon,
+                        offset: markerOffset
+                    }).addTo(map)
+                    .bindPopup(`
+                        <strong>${user.name}</strong><br/>
+                        ${isCurrentUser ? '(You)' : `Distance: ${Math.round(distance)}m`}
+                        ${isNearby && !isCurrentUser ? '<br/><span style="color: green;">Within 100m</span>' : ''}
+                    `);
+
+                    markers.push(newMarker);
+                }
+            });
+        }
+
+        function updateNearbyUsers() {
+            nearbyUsers = allUsers.filter(user => 
+                user.mobileNo !== userDetails.mobileNo && 
+                calculateDistance(user.latitude, user.longitude) <= 100
+            );
+            updateUserCounts();
+        }
+
+        function calculateDistance(lat2, lon2) {
+            const R = 6371000;  // Earth radius in meters
+            const lat1 = userDetails.latitude;
+            const lon1 = userDetails.longitude;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                     Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                     Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c;
+        }
+
+        function sendDetailsToBackend(name, mobileNo, lat, lon, accuracy) {
+            fetch('/nearby-users-map/update-details', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name, mobileNo, latitude: lat, longitude: lon, accuracy
+                })
+            })
+            .then(response => response.json())
+            .then(data => console.log('Details updated:', data))
+            .catch(error => console.error('Error updating details:', error));
+        }
+
+        function updateUserCounts() {
+            const totalUsersCount = allUsers.length - 1;  // Exclude the current user
+            const nearbyUsersCount = nearbyUsers.length;
+            document.getElementById('totalUsersCount').textContent = totalUsersCount;
+            document.getElementById('nearbyUsersCount').textContent = nearbyUsersCount;
+        }
+
+        document.getElementById('alertButton').addEventListener('click', () => {
+            if (userDetails?.latitude && userDetails?.longitude) {
+                if (nearbyUsers.length > 0) {
+                    fetch('/api/alert/trigger', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            latitude: userDetails.latitude,
+                            longitude: userDetails.longitude,
+                            nearbyUsers: nearbyUsers.map(user => ({
+                                name: user.name,
+                                email: user.email,
+                                mobileNo: user.mobileNo,
+                                latitude: user.latitude,
+                                longitude: user.longitude
+                            }))
+                        })
+                    })
+                    .then(response => response.text())
+                    .then(data => alert(data))
+                    .catch(error => {
+                        console.error('Error sending alert:', error);
+                        alert('Failed to send alert. Please try again.');
+                    });
+                } else {
+                    alert('No users available within 100m distance nearby.');
+                }
+            } else {
+                alert('Unable to send alert. User location not available.');
+            }
+        });
+
+        // Before window unload (close or navigate away)
+        window.addEventListener('beforeunload', () => {
+            if (userDetails?.latitude && userDetails?.longitude) {
+                sendDetailsToBackend(userDetails.name, userDetails.mobileNo, userDetails.latitude, userDetails.longitude, 100);  // Send location before close
+            }
+        });
+    </script>
+</body>
+</html>

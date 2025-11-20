@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeStep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Background */
+        .bg-cover-custom {
+            background-image: url('/images/Homepage.jfif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            filter: brightness(0.8);
+        }
+
+        /* Navbar Style */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 50;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #ff69b4; /* Light Pink */
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: #ff69b4;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .profile-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease;
+            border: 2px solid white; /* Thin white border */
+        }
+
+        .profile-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+
+        .popup {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            background-color: #fff;
+            color: #333;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            display: none; /* Initially hidden */
+            flex-direction: column; /* Ensures items are stacked vertically */
+        }
+
+        .popup a {
+            color: #ff69b4;
+            text-decoration: none;
+            margin: 5px 0; /* Adds space between items */
+        }
+
+        .popup a:hover {
+            color: #d32f2f;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, #1c1c1c, #292929);
+            width: 200px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            margin: 10px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #3a4750, #1e272e);
+        }
+
+        .feature-card img {
+            width: 60px;
+            height: 60px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover img {
+            transform: scale(1.2);
+        }
+
+        .feature-card p {
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            transition: color 0.3s ease;
+        }
+
+        .feature-card:hover p {
+            color: #f56b00; /* Orange */
+        }
+
+        /* Floating Alert Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 5%;
+            right: 3%;
+            background-color: #ff1744;
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            background-color: #d32f2f;
+        }
+
+        /* Animated Title Style */
+        .animated-title {
+            color: white;
+            transition: color 0.5s ease;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animated-title:hover {
+            color: #ff69b4;
+        }
+
+        .feature-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body class="bg-cover-custom h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav>
+		<!-- Profile Icon with Direct Redirection -->
+		<div class="profile-icon" onclick="window.location.href='/viewprofile'">
+		    <img id="navProfilePic" src="https://img.icons8.com/ios-filled/50/ffffff/user.png" alt="Profile">
+		</div>
+
+        <!-- Logout link -->
+        <a href="/logout" class="text-white">Logout</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex justify-center items-center flex-col h-full">
+        <h1 class="text-6xl font-extrabold animated-title mb-4" style="font-family: 'Roboto', sans-serif;">
+            SafeStep
+        </h1>
+        <p class="text-xl text-pink-300 italic mb-12">
+            Safety is not just a feature, it’s a necessity.
+        </p>
+
+        <div class="feature-container">
+            <!-- Call Police Feature -->
+			<div class="feature-card" onclick="handleCallPoliceClick()">
+			    <img src="https://img.icons8.com/ios-filled/50/ffffff/phone.png" alt="Call Police">
+			    <p>Call Police</p>
+			</div>
+            <!-- Message Police Feature -->
+            <div class="feature-card" onclick="sendSMS()">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/sms.png" alt="Send Message">
+                <p>Message Police</p>
+            </div>
+            <!-- Call Friends/Family Feature -->
+            <div class="feature-card" onclick="sendAlertToFriendsFamily()">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/groups.png" alt="Call Friends/Family">
+                <p>Call Friends/Family</p>
+            </div>
+            <!-- Message Friends/Family Feature (Updated Group Message Icon) -->
+            <div class="feature-card" onclick="sendSmsToFriendsFamily()">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/sms.png" alt="Group Message">
+                <p>Message Friends/Family</p>
+            </div>
+            <!-- Laws & Policies Feature -->
+            <div class="feature-card" onclick="viewLaws()">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/scales.png" alt="Laws & Policies">
+                <p>Laws & Policies</p>
+            </div>
+            <!-- Emergency Medical Guide Feature -->
+            <div class="feature-card" onclick="redirectToMedicalGuide()">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/hospital-room.png" alt="Emergency Medical Guide">
+                <p>Medical Guide</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Alert Button (Redirect to nearby-users-map.html) -->
+    <button class="floating-btn" onclick="window.location.href='nearby-users-map'">
+        ⚠
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+	
+
+		document.addEventListener('DOMContentLoaded', async () => {
+		        const profilePic = document.getElementById('navProfilePic'); // Profile image on the navigation bar
+		        const userDetails = await fetch('/api/user-details', {
+		            method: 'GET',
+		            headers: { 'Content-Type': 'application/json' }
+		        }).then(res => res.json()).catch(err => {
+		            console.error('Error fetching user details:', err);
+		        });
+
+		        // If user details exist and profilePicUrl is present, set the image
+		        if (userDetails && userDetails.profilePicUrl) {
+		            profilePic.src = userDetails.profilePicUrl;
+		        }
+		    });
+		
+		function handleCallPoliceClick() {
+		    if (!navigator.geolocation) {
+		        alert('Geolocation is not supported by your browser.');
+		        return;
+		    }
+
+		    // Track user location
+		    navigator.geolocation.getCurrentPosition(
+		        (position) => {
+		            const latitude = position.coords.latitude;
+		            const longitude = position.coords.longitude;
+
+		            // Fetch user details from session
+		            fetch('/api/user-details', {
+		                method: 'GET',
+		                headers: { 'Content-Type': 'application/json' }
+		            })
+		            .then(response => response.json())
+		            .then(userDetails => {
+		                const { name, email, mobileNo } = userDetails;
+
+		                // Send coordinates and user details to the backend
+		                sendCoordinatesToBackend(latitude, longitude, name, email, mobileNo);
+		            })
+		            .catch(error => {
+		                console.error('Error fetching user details:', error);
+		                alert('Failed to fetch user details.');
+		            });
+		        },
+		        (error) => {
+		            alert('Error getting location: ' + error.message);
+		            console.error('Error getting location:', error);
+		        },
+		        {
+		            enableHighAccuracy: true,
+		            maximumAge: 0,
+		            timeout: 10000,
+		        }
+		    );
+		}
+
+		function sendCoordinatesToBackend(latitude, longitude, name, email, mobileNo) {
+		    const url = '/api/police-stations/nearest';  // Replace with your backend endpoint
+		    const payload = {
+		        latitude,
+		        longitude,
+		        name,
+		        email,
+		        mobileNo
+		    };
+
+		    fetch(url, {
+		        method: 'POST',
+		        headers: { 'Content-Type': 'application/json' },
+		        body: JSON.stringify(payload),
+		    })
+		    .then(response => response.json())
+		    .then(data => {
+		        if (data.status === 'success') {
+		            // Initiate a call to the police station
+		            initiateCallToPolice(data.mobileNumber, name, email, mobileNo, latitude, longitude);
+		        } else {
+		            alert('No police station found nearby.');
+		        }
+		    })
+		    .catch((error) => {
+		        console.error('Error sending coordinates to backend:', error);
+		        alert('Failed to send location to the server.');
+		    });
+		}
+
+		function initiateCallToPolice(mobileNumber, name, email, mobileNo, latitude, longitude) {
+		    const url = '/api/calls/initiate';  // Replace with your call initiation backend endpoint
+		    const payload = { 
+		        toNumber: mobileNumber,
+		        name,
+		        email,
+		        mobileNo,
+		        latitude,
+		        longitude
+		    };
+
+		    fetch(url, {
+		        method: 'POST',
+		        headers: { 'Content-Type': 'application/json' },
+		        body: JSON.stringify(payload),
+		    })
+		    .then(response => response.json())
+		    .then(data => {
+		        if (data.status === 'success') {
+		            alert('Call initiated successfully to ' + mobileNumber);
+		            console.log('Call SID:', data.callSid);
+		        } else {
+		            alert('Failed to initiate the call. Please try again.');
+		        }
+		    })
+		    .catch((error) => {
+		        console.error('Error initiating call:', error);
+		        alert('Failed to initiate the call.');
+		    });
+		}
+
+
+
+		
+		
+		
+		async function sendSMS() {
+		       if (navigator.geolocation) {
+		           navigator.geolocation.getCurrentPosition(async (position) => {
+		               const latitude = position.coords.latitude;
+		               const longitude = position.coords.longitude;
+
+		               // Fetch the user details from the session or backend
+		               const userDetails = await fetch('/api/user-details', {
+		                   method: 'GET',
+		                   headers: { 'Content-Type': 'application/json' }
+		               }).then(res => res.json()).catch(err => {
+		                   console.error('Error fetching user details:', err);
+		                   alert('Unable to fetch user details.');
+		               });
+
+		               if (!userDetails) {
+		                   alert('User details not found.');
+		                   return;
+		               }
+
+		               // Prepare the payload with the user details and coordinates
+		               const payload = {
+		                   name: userDetails.name,
+		                   email: userDetails.email,
+		                   mobileNo: userDetails.mobileNo,
+		                   latitude: latitude,
+		                   longitude: longitude
+		               };
+
+		               // Send the payload to the backend to process the emergency request
+		               try {
+		                   const response = await fetch('/api/v1/sms', {
+		                       method: 'POST',
+		                       headers: { 'Content-Type': 'application/json' },
+		                       body: JSON.stringify(payload)
+		                   });
+
+		                   if (response.ok) {
+		                       alert('Emergency SMS sent successfully!');
+		                   } else {
+		                       console.error('Failed to send SMS:', response.statusText);
+		                       alert('Failed to send emergency SMS.');
+		                   }
+		               } catch (error) {
+		                   console.error('Error:', error);
+		                   alert('An error occurred while sending the SMS.');
+		               }
+		           }, (error) => {
+		               console.error('Error getting location:', error);
+		               alert('Unable to access your location. Please enable GPS.');
+		           });
+		       } else {
+		           alert('Geolocation is not supported by your browser.');
+		       }
+		   }
+		   
+		   
+		   
+		   
+
+        // Initialize the map
+        window.onload = initMap;
+
+        function sendAlertToFriendsFamily() {
+            window.location.href = '/callfriendsfamily';
+        }
+
+        function sendSmsToFriendsFamily() {
+            window.location.href = '/msgfriendsfamily';
+        }
+
+        function redirectToViewProfile() {
+            window.location.href = '/viewprofile';
+        }
+
+        // Function to redirect to medicalguide.html
+        function redirectToMedicalGuide() {
+            window.location.href = '/medicalguide';
+        }
+
+		
+		
+		document.addEventListener('DOMContentLoaded', async () => {
+		    const profilePic = document.getElementById('navProfilePic'); // Profile image on the navigation bar
+		    const userDetails = await fetch('/api/user-details', {
+		        method: 'GET',
+		        headers: { 'Content-Type': 'application/json' }
+		    }).then(res => res.json()).catch(err => {
+		        console.error('Error fetching user details:', err);
+		    });
+
+		    // Check if user details exist and profilePicUrl is present
+		    if (userDetails && userDetails.profilePicUrl) {
+		        profilePic.src = userDetails.profilePicUrl;
+		    }
+		});
+
+    </script>
+
+</body>
+</html>

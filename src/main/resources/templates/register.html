@@ -1,0 +1,382 @@
+<!DOCTYPE html>  
+<html lang="en" xmlns:th="http://www.thymeleaf.org">  
+<head>  
+   <meta charset="UTF-8">  
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+   <title>Registration and Login System</title>  
+   <script src="https://cdn.tailwindcss.com"></script>  
+   <style>  
+      /* Custom animation for the title */  
+      @keyframes fadeInLeft {  
+        0% { opacity: 0; transform: translateX(-50px); }  
+        100% { opacity: 1; transform: translateX(0); }  
+      }  
+  
+      .fadeInLeft {  
+        animation: fadeInLeft 1s ease-out forwards;  
+      }  
+  
+      @keyframes fadeInRight {  
+        0% { opacity: 0; transform: translateX(50px); }  
+        100% { opacity: 1; transform: translateX(0); }  
+      }  
+  
+      .fadeInRight {  
+        animation: fadeInRight 1s ease-out forwards;  
+      }  
+  
+      @keyframes fadeInUp {  
+        0% { opacity: 0; transform: translateY(10px); }  
+        100% { opacity: 1; transform: translateY(0); }  
+      }  
+  
+      .fadeInUp {  
+        animation: fadeInUp 1s ease-out forwards;  
+      }  
+  
+      body {  
+        background-color: #f7f3f7;  
+      }  
+  
+      /* Timer styling */  
+      .timer {  
+        font-size: 14px;  
+        color: #666;  
+        margin-top: 5px;  
+      }  
+  
+      /* OTP input styling */  
+      .otp-input {  
+        letter-spacing: 8px;  
+        font-size: 20px;  
+        text-align: center;  
+      }  
+
+      .otp-section {
+        display: none;
+      }
+   </style>  
+</head>  
+<body class="font-sans h-screen flex items-center justify-center">  
+  
+   <!-- Navbar -->  
+   <nav class="bg-gradient-to-r from-pink-500 to-purple-500 py-4 fixed w-full top-0 left-0 z-10 shadow-md">  
+      <div class="container mx-auto flex justify-between items-center px-6">  
+        <a href="/" class="text-xl font-semibold text-white">SafeStep</a>  
+        <div class="space-x-6">  
+           <a href="/" class="text-white hover:text-pink-200">Home</a>  
+           <a href="/features" class="text-white hover:text-pink-200">Features</a>  
+           <a href="/laws" class="text-white hover:text-pink-200">Laws & Policies</a>  
+           <a href="/about" class="text-white hover:text-pink-200">About Us</a>  
+           <a href="/contact" class="text-white hover:text-pink-200">Contact</a>  
+        </div>  
+      </div>  
+   </nav>  
+  
+   <!-- Main container -->  
+   <div class="flex w-full max-w-4xl mt-20">  
+      <!-- Left Side -->  
+      <div class="w-1/2 bg-gradient-to-r from-pink-500 to-purple-500 p-10 text-white flex flex-col justify-center items-start fadeInLeft">  
+        <h1 class="text-5xl font-bold mb-4" style="font-family: 'Dancing Script', cursive;">Register Here</h1>  
+        <p class="text-xl italic">Join us to secure your future. Empowering women through safety and support.</p>  
+      </div>  
+  
+      <!-- Right Side: Registration Form -->  
+      <div class="w-1/2 bg-white p-8 shadow-lg rounded-lg fadeInRight">  
+        <h2 class="text-3xl font-semibold text-center mb-6">Create Your Account</h2>  
+        <form id="registrationForm" method="post" role="form" th:action="@{/register/save}" th:object="${user}">  
+            
+           <!-- First Name -->  
+           <div class="mb-4">  
+              <label for="firstName" class="block text-lg font-medium">First Name</label>  
+              <input type="text" id="firstName" name="firstName"  
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400"  
+                  placeholder="Enter your first name" th:field="*{firstName}" required />  
+           </div>  
+  
+           <!-- Last Name -->  
+           <div class="mb-4">  
+              <label for="lastName" class="block text-lg font-medium">Last Name</label>  
+              <input type="text" id="lastName" name="lastName"  
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400"  
+                  placeholder="Enter your last name" th:field="*{lastName}" required />  
+           </div>  
+  
+  
+           <!-- Mobile Number -->  
+           <div class="mb-4">  
+              <label for="mobileNumber" class="block text-lg font-medium">Mobile Number</label>  
+              <input type="tel" id="mobileNumber" name="mobileNumber"  
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400"  
+                  placeholder="Enter mobile number" th:field="*{mobileNumber}"  
+                  pattern="[0-9]{10}" required />  
+              <button type="button" id="sendOtpBtn"  
+                  class="mt-2 bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 focus:outline-none focus:ring-2 focus:ring-pink-400">  
+                  Send Mobile OTP  
+              </button>  
+           </div>  
+  
+           <!-- Mobile OTP Section -->  
+           <div class="mb-4 otp-section" id="otpSection">  
+              <label for="otp" class="block text-lg font-medium">Enter Mobile OTP</label>  
+              <input type="text" id="otp" name="otp"  
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 otp-input"  
+                  placeholder="Enter 6-digit OTP" maxlength="6" required />  
+              <button type="button" id="verifyOtpBtn"  
+                  class="mt-2 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400 w-full">  
+                  Verify Mobile OTP  
+              </button>  
+              <button type="button" id="resendOtpBtn" 
+                  class="mt-2 text-pink-500 hover:text-pink-600 text-sm" style="display: none;">
+                  Resend OTP
+              </button>
+              <div id="otpTimer" class="timer mt-1 text-sm text-gray-500"></div>  
+           </div>  
+  
+		   
+		   <!-- Email -->  
+		             <div class="mb-4">  
+		                <label for="email" class="block text-lg font-medium">Email</label>  
+		                <input type="email" id="email" name="email"  
+		                    class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400"  
+		                    placeholder="Enter your email" th:field="*{email}" required />  
+		                <button type="button" id="sendEmailOtpBtn" 
+		                    class="mt-2 bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 focus:outline-none focus:ring-2 focus:ring-pink-400">
+		                    Send Email OTP
+		                </button>  
+		             </div>  
+		    
+		             <!-- Email OTP Section -->  
+		             <div class="mb-4 otp-section" id="emailOtpSection">  
+		                <label for="emailOtp" class="block text-lg font-medium">Enter Email OTP</label>  
+		                <input type="text" id="emailOtp" name="emailOtp"  
+		                    class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 otp-input"  
+		                    placeholder="Enter 6-digit OTP" maxlength="6" required />  
+		                <button type="button" id="verifyEmailOtpBtn"
+		                    class="mt-2 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400 w-full">
+		                    Verify Email OTP
+		                </button>  
+		                <div id="emailOtpTimer" class="timer mt-1 text-sm text-gray-500"></div>  
+		             </div>  
+		    
+		             <!-- Password -->  
+		             <div class="mb-4">  
+		                <label for="password" class="block text-lg font-medium">Password</label>  
+		                <input type="password" id="password" name="password"  
+		                    class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400"  
+		                    placeholder="Enter a strong password" th:field="*{password}" required />  
+		             </div>  
+					 
+					 
+           <!-- Submit Button -->  
+           <div class="flex justify-center mt-6">  
+              <button type="submit" id="registerBtn"  
+                   class="w-full py-3 bg-pink-500 text-white text-lg font-semibold rounded-lg hover:bg-pink-600 focus:outline-none focus:ring-2 focus:ring-pink-400"  
+                   disabled>  
+                Register  
+              </button>  
+           </div>  
+        </form>  
+  
+        <div class="mt-4 text-center fadeInUp">  
+           <span class="text-sm">Already have an account? <a href="/login" class="text-pink-500 hover:text-pink-600">Login here</a></span>  
+        </div>  
+      </div>  
+   </div>  
+  
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>  
+   <script>  
+        $(document).ready(function () {
+            let otpVerified = false;
+            let emailOtpVerified = false;
+            let otpTimer, emailOtpTimer;
+            const TIMER_DURATION = 300;
+
+            function startOtpTimer() {
+                let timeLeft = TIMER_DURATION;
+                updateTimerDisplay(timeLeft, '#otpTimer');
+                
+                otpTimer = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay(timeLeft, '#otpTimer');
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(otpTimer);
+                        $('#resendOtpBtn').show();
+                    }
+                }, 1000);
+            }
+
+            function startEmailOtpTimer() {
+                let timeLeft = TIMER_DURATION;
+                updateTimerDisplay(timeLeft, '#emailOtpTimer');
+                
+                emailOtpTimer = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay(timeLeft, '#emailOtpTimer');
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(emailOtpTimer);
+                    }
+                }, 1000);
+            }
+
+            function updateTimerDisplay(seconds, timerId) {
+                const minutes = Math.floor(seconds / 60);
+                const remainingSeconds = seconds % 60;
+                $(timerId).text(`Time remaining: ${minutes}:${remainingSeconds.toString().padStart(2, '0')}`);
+            }
+
+            $('#sendEmailOtpBtn').click(function () {
+                const email = $('#email').val();
+                if (!email) {
+                    alert('Please enter an email address');
+                    return;
+                }
+
+                $.ajax({
+                    url: '/api/otp/send/email',
+                    method: 'POST',
+                    data: { email: email },
+                    success: function (response) {
+                        alert('Email OTP sent successfully!');
+                        $('#emailOtpSection').show();
+                        startEmailOtpTimer();
+                        $('#sendEmailOtpBtn').prop('disabled', true);
+                    },
+                    error: function (xhr) {
+                        alert('Failed to send email OTP: ' + xhr.responseText);
+                    }
+                });
+            });
+
+            $('#verifyEmailOtpBtn').click(function () {
+                const email = $('#email').val();
+                const emailOtp = $('#emailOtp').val();
+                
+                if (!emailOtp) {
+                    alert('Please enter the OTP');
+                    return;
+                }
+
+                $.ajax({
+                    url: '/api/otp/verify/email',
+                    method: 'POST',
+                    data: { 
+                        email: email,
+                        otp: emailOtp 
+                    },
+                    success: function (response) {
+                        if (response === true) {
+                            alert('Email OTP verified successfully!');
+                            emailOtpVerified = true;
+                            $('#registerBtn').prop('disabled', !otpVerified);
+                            clearInterval(emailOtpTimer);
+                            $('#email').prop('readonly', true);
+                            $('#verifyEmailOtpBtn').prop('disabled', true);
+                            $('#emailOtpSection').find('input').prop('readonly', true);
+                        } else {
+                            alert('Invalid email OTP!');
+                        }
+                    },
+                    error: function (xhr) {
+                        alert('Failed to verify email OTP: ' + xhr.responseText);
+                    }
+                });
+            });
+
+            $('#sendOtpBtn').click(function () {
+                const mobileNumber = $('#mobileNumber').val();
+                if (!mobileNumber) {
+                    alert('Please enter a mobile number');
+                    return;
+                }
+
+                if (!/^[0-9]{10}$/.test(mobileNumber)) {
+                    alert('Please enter a valid 10-digit mobile number');
+                    return;
+                }
+
+                $.ajax({
+                    url: '/api/otp/send',
+                    method: 'POST',
+                    data: { phoneNumber: mobileNumber },
+                    success: function (response) {
+                        alert('Mobile OTP sent successfully!');
+                        $('#otpSection').show();
+                        startOtpTimer();
+                        $('#sendOtpBtn').prop('disabled', true);
+                    },
+                    error: function (xhr) {
+                        alert('Failed to send mobile OTP: ' + xhr.responseText);
+                    }
+                });
+            });
+
+            $('#verifyOtpBtn').click(function () {
+                const mobileNumber = $('#mobileNumber').val();
+                const otp = $('#otp').val();
+                
+                if (!otp) {
+                    alert('Please enter the OTP');
+                    return;
+                }
+
+                $.ajax({
+                    url: '/api/otp/verify',
+                    method: 'POST',
+                    data: { 
+                        phoneNumber: mobileNumber,
+                        otp: otp 
+                    },
+                    success: function (response) {
+                        if (response === true) {
+                            alert('Mobile OTP verified successfully!');
+                            otpVerified = true;
+                            $('#registerBtn').prop('disabled', !emailOtpVerified);
+                            clearInterval(otpTimer);
+                            $('#mobileNumber').prop('readonly', true);
+                            $('#verifyOtpBtn').prop('disabled', true);
+                            $('#otpSection').find('input').prop('readonly', true);
+                        } else {
+                            alert('Invalid mobile OTP!');
+                        }
+                    },
+                    error: function (xhr) {
+                        alert('Failed to verify mobile OTP: ' + xhr.responseText);
+                    }
+                });
+            });
+
+            $('#resendOtpBtn').click(function () {
+                $('#sendOtpBtn').click();
+                $(this).hide();
+            });
+
+            $('#registrationForm').on('submit', function (e) {
+                e.preventDefault();
+                
+                if (!otpVerified || !emailOtpVerified) {
+                    alert('Please verify both your email and mobile number with OTP first');
+                    return false;
+                }
+
+                const formData = new FormData(this);
+                $.ajax({
+                    url: $(this).attr('action'),
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        window.location.href = '/login?registration=success';
+                    },
+                    error: function (xhr) {
+                        alert('Registration failed: ' + xhr.responseText);
+                    }
+                });
+            });
+        });
+   </script>  
+</body>  
+</html>

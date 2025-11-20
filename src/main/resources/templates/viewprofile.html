@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .profile-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ff69b4;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .edit-icon {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ff69b4;
+        }
+
+        .edit-icon:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .cropper-container {
+            margin: 0 auto;
+            max-width: 500px;
+            max-height: 500px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .action-button {
+            padding: 0.5rem 2rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .save-button {
+            background: #ff69b4;
+            color: white;
+        }
+
+        .save-button:hover {
+            background: #ff4da6;
+            transform: translateY(-2px);
+        }
+
+        .cancel-button {
+            background: #6c757d;
+            color: white;
+        }
+
+        .cancel-button:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .delete-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: white;
+            background: rgba(255, 87, 87, 0.8);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .delete-icon:hover {
+            background: rgba(255, 87, 87, 1);
+            transform: scale(1.1);
+        }
+
+        .empty-profile {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 min-h-screen">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="flex gap-4">
+            <a href="/home" class="nav-link">
+                <i class="fas fa-arrow-left mr-2"></i>Back
+            </a>
+        </div>
+        <div class="flex gap-4">
+            <a href="/forgot-password" class="nav-link">
+                <i class="fas fa-key mr-2"></i>Change Password
+            </a>
+            <a href="/logout" class="nav-link">
+                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+            </a>
+        </div>
+    </nav>
+
+    <div class="flex flex-col items-center justify-center min-h-screen">
+        <h1 class="text-4xl font-bold text-white mb-8">SafeStep</h1>
+
+        <div class="profile-container mb-6">
+            <div th:if="${user.profilePicUrl == null}" class="empty-profile">
+                <i class="fas fa-user"></i>
+            </div>
+            <img th:if="${user.profilePicUrl != null}" 
+                 id="profilePic" 
+                 th:src="${user.profilePicUrl}" 
+                 alt="Profile Picture" 
+                 class="profile-pic"
+                 onclick="handleProfileClick()">
+            <label for="fileInput" class="edit-icon">
+                <i class="fas fa-pencil-alt"></i>
+            </label>
+        </div>
+
+        <div class="mt-6 text-center text-white">
+            <h2 class="text-2xl font-bold mb-2" th:text="${user.name}">User Name</h2>
+            <p class="mb-1" th:text="${user.email}">user@example.com</p>
+            <p th:text="${user.mobileNo}">+1234567890</p>
+        </div>
+
+        <input type="file" id="fileInput" class="hidden" accept="image/*" onchange="startCropper(event)">
+    </div>
+
+    <!-- Image View Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <img id="modalImage" class="max-w-full max-h-[70vh] rounded-lg">
+            <div class="delete-icon" onclick="removeProfilePicture(event)">
+                <i class="fas fa-trash"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cropper Modal -->
+    <div id="cropperModal" class="modal">
+        <div class="modal-content">
+            <div class="cropper-container mb-4">
+                <img id="cropperImage" class="max-w-full">
+            </div>
+            <div class="button-container">
+                <button class="action-button save-button" onclick="cropImage()">
+                    Save
+                </button>
+                <button class="action-button cancel-button" onclick="closeCropperModal()">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cropper;
+        let isProfileSet = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const profilePic = document.getElementById('profilePic');
+            isProfileSet = profilePic && profilePic.src && !profilePic.src.includes('default-profile.jpg');
+        });
+
+        function handleProfileClick() {
+            if (isProfileSet) {
+                openModal();
+            }
+        }
+
+        function startCropper(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const cropperImage = document.getElementById('cropperImage');
+                cropperImage.src = e.target.result;
+                openCropperModal();
+                
+                if (cropper) {
+                    cropper.destroy();
+                }
+                cropper = new Cropper(cropperImage, {
+                    aspectRatio: 1,
+                    viewMode: 2,
+                    background: false
+                });
+            };
+            reader.readAsDataURL(file);
+            event.target.value = ''; // Reset file input
+        }
+
+        function cropImage() {
+            if (!cropper) return;
+
+            const canvas = cropper.getCroppedCanvas({
+                width: 400,
+                height: 400
+            });
+
+            canvas.toBlob(blob => {
+                const formData = new FormData();
+                formData.append('image', blob, 'profile.png');
+
+                fetch('/api/user/profile/image', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    if (!response.ok) throw new Error('Upload failed');
+                    return response.text();
+                })
+                .then(imageUrl => {
+                    location.reload(); // Reload page to ensure everything is updated
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Failed to upload profile picture');
+                });
+            }, 'image/png');
+        }
+
+        function removeProfilePicture(event) {
+            event.stopPropagation();
+            if (confirm('Are you sure you want to remove your profile picture?')) {
+                fetch('/api/user/profile/image', {
+                    method: 'DELETE'
+                })
+                .then(response => {
+                    if (!response.ok) throw new Error('Delete failed');
+                    location.reload(); // Reload page to ensure everything is updated
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Failed to remove profile picture');
+                });
+            }
+        }
+
+        function openModal() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = document.getElementById('profilePic').src;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function openCropperModal() {
+            document.getElementById('cropperModal').style.display = 'flex';
+        }
+
+        function closeCropperModal() {
+            const modal = document.getElementById('cropperModal');
+            modal.style.display = 'none';
+            if (cropper) {
+                cropper.destroy();
+                cropper = null;
+            }
+        }
+    </script>
+</body>
+</html>

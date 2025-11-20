@@ -1,0 +1,21 @@
+{
+  "name": "SafeStep",
+  "short_name": "SafeStep",
+  "description": "Empowering Women, Securing Futures",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8b4b8",
+  "theme_color": "#f8b4b8",
+  "icons": [
+    {
+      "src": "/images/animated-icon.gif",  
+      "sizes": "192x192",
+      "type": "image/gif"
+    },
+    {
+      "src": "/images/icon.png",  
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

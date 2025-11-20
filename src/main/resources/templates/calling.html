@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Call</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .call-animation {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid #ff1744;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 23, 68, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 30px rgba(255, 23, 68, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 23, 68, 0);
+            }
+        }
+
+        .status-success {
+            color: #4CAF50;
+        }
+
+        .status-error {
+            color: #f44336;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 h-screen flex flex-col items-center justify-center">
+    <div class="text-center">
+        <div id="callIcon" class="call-animation mx-auto flex items-center justify-center mb-8">
+            <img src="https://img.icons8.com/ios-filled/100/ff1744/phone.png" alt="Phone Icon" class="w-16 h-16">
+        </div>
+        
+        <h1 class="text-4xl font-bold text-white mb-4">Emergency Call</h1>
+        <p class="text-xl text-gray-400 mb-8" id="callingNumber">Calling: +91 8096551482</p>
+        
+        <div id="callStatus" class="text-lg mb-8 status-success">
+            Initiating emergency call...
+        </div>
+        
+        <button id="endCallBtn" onclick="endCall()" class="bg-red-600 text-white px-8 py-3 rounded-full hover:bg-red-700 transition-colors">
+            End Call
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneNumber = '+918096551482';
+            document.getElementById('callingNumber').textContent = `Calling: ${phoneNumber}`;
+            initiateEmergencyCall(phoneNumber);
+        });
+
+        function initiateEmergencyCall(phoneNumber) {
+            updateStatus("Initiating emergency call...", "success");
+            
+            fetch('/api/calls/initiate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ toNumber: phoneNumber })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "success") {
+                    console.log("Call initiated successfully:", data);
+                    updateStatus("Connected. Please stay on the line.", "success");
+                    sessionStorage.setItem('currentCallSid', data.callSid);
+                } else {
+                    throw new Error(data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                updateStatus("Error: " + error.message, "error");
+                stopCallAnimation();
+            });
+        }
+
+        function updateStatus(message, type) {
+            const statusElement = document.getElementById('callStatus');
+            statusElement.textContent = message;
+            statusElement.className = "text-lg mb-8 status-" + type;
+        }
+
+        function stopCallAnimation() {
+            const callIcon = document.getElementById('callIcon');
+            callIcon.style.animation = 'none';
+            callIcon.style.borderColor = '#f44336';
+        }
+
+        function endCall() {
+            const callSid = sessionStorage.getItem('currentCallSid');
+            if (callSid) {
+                fetch(`/api/calls/end/${callSid}`, { method: 'POST' }).catch(console.error);
+            }
+            updateStatus("Ending call...", "success");
+            setTimeout(() => { window.location.href = '/home'; }, 1000);
+        }
+    </script>
+</body>
+</html>
